@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Executions</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      background: #fff;
+      color: #111;
+      padding: 3rem 4rem;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      color: #999;
+      margin-top: 3px;
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      text-align: left;
+      color: #999;
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0 24px 10px 0;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f3f3f3;
+    }
+
+    tbody tr:hover {
+      background: #fafafa;
+    }
+
+    td {
+      padding: 6px 24px 6px 0;
+      vertical-align: middle;
+      color: #666;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    td.id    { color: #bbb; width: 36px; font-variant-numeric: tabular-nums; }
+    td.ts    { color: #999; font-variant-numeric: tabular-nums; }
+    td.hook  { color: #111; font-weight: 500; }
+
+    td.status span {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .status-pending { background: #fefce8; color: #a16207; }
+    .status-success { background: #f0fdf4; color: #15803d; }
+    .status-error   { background: #fef2f2; color: #b91c1c; }
+
+    td.result {
+      width: 100%;
+      max-width: 0;
+    }
+
+    td.result code {
+      font-family: 'Geist Mono', 'Fira Code', monospace;
+      font-size: 11px;
+      color: #bbb;
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty {
+      padding: 2rem 0;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Task Executions</h1>
+    <p>Last 100 — newest first</p>
+  </header>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="id">ID</th>
+        <th>Timestamp</th>
+        <th>Webhook</th>
+        <th>Status</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#if executions}}
+        {{#each executions}}
+          <tr>
+            <td class="id">{{this.id}}</td>
+            <td class="ts">{{this.timestamp}}</td>
+            <td class="hook">{{this.webhook_id}}</td>
+            <td class="status"><span class="status-{{this.status}}">{{this.status}}</span></td>
+            <td class="result">{{#if this.result}}<code>{{this.result}}</code>{{/if}}</td>
+          </tr>
+        {{/each}}
+      {{else}}
+        <tr><td colspan="5" class="empty">No executions yet.</td></tr>
+      {{/if}}
+    </tbody>
+  </table>
+</body>
+</html>
